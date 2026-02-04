@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Paper Annotator – Check Processing</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 16px; background: #f0f2f5; }
+    .header { background: #fff; padding: 16px 20px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+    .header h1 { margin: 0 0 12px 0; font-size: 1.35em; color: #1a1a1a; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { padding: 10px 18px; border: none; border-radius: 6px; font-size: 0.95em; cursor: pointer; font-weight: 500; }
+    .btn-primary { background: #667eea; color: #fff; }
+    .btn-primary:hover { background: #5568d3; }
+    .btn-secondary { background: #e9ecef; color: #333; }
+    .btn-secondary:hover { background: #dee2e6; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    select { padding: 8px 12px; border-radius: 6px; border: 1px solid #ced4da; font-size: 0.95em; min-width: 200px; }
+    .legend { background: #fff; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+    .legend h3 { margin: 0 0 8px 0; font-size: 0.95em; color: #333; }
+    .legend-items { display: flex; gap: 16px; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.85em; }
+    .legend-box { width: 22px; height: 14px; border: 2px solid; border-radius: 3px; }
+    .legend-box.q { background: rgba(0,150,0,0.7); border-color: rgb(0,150,0); }
+    .legend-box.blue { background: rgba(0,100,255,0.7); border-color: rgb(0,100,255); }
+    .legend-box.red { background: rgba(255,0,0,0.7); border-color: rgb(255,0,0); }
+    .legend-box.black { background: rgba(0,0,0,0.7); border-color: rgb(0,0,0); }
+    .main { display: flex; gap: 16px; flex-wrap: wrap; }
+    .viewer { flex: 1; min-width: 320px; background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .viewer h2 { margin: 0 0 12px 0; font-size: 1.1em; color: #333; }
+    .slider-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .page-indicator { font-weight: 600; color: #333; }
+    .page-canvas-wrapper { position: relative; max-width: 600px; margin: 0 auto; background: #f5f5f5; border-radius: 6px; overflow: hidden; display: inline-block; }
+    .page-canvas-wrapper canvas { display: block; width: 100%; height: auto; vertical-align: top; }
+    .overlays { position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; }
+    .overlays .box { position: absolute; border: 2px solid; cursor: default; pointer-events: auto; }
+    .overlays .box.q { border-color: rgb(0,150,0); background: rgba(0,150,0,0.12); }
+    .overlays .box.blue { border-color: rgb(0,100,255); background: rgba(0,100,255,0.12); }
+    .overlays .box.red { border-color: rgb(255,0,0); background: rgba(255,0,0,0.12); }
+    .overlays .box.black { border-color: rgb(0,0,0); background: rgba(0,0,0,0.12); }
+    .sidebar { width: 340px; background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); max-height: 85vh; overflow-y: auto; }
+    .sidebar h3 { margin: 0 0 10px 0; font-size: 1em; color: #333; }
+    .qa-list { font-size: 0.9em; }
+    .qa-item { margin-bottom: 12px; padding: 10px; background: #f8f9fa; border-radius: 6px; border-left: 3px solid #667eea; }
+    .qa-item .num { font-weight: 600; color: #667eea; }
+    .qa-item .text { color: #333; margin-top: 4px; }
+    .empty { color: #6c757d; padding: 24px; text-align: center; }
+    .error { color: #dc3545; padding: 8px; background: #f8d7da; border-radius: 6px; margin-top: 8px; }
+    .file-input-wrap { margin-top: 8px; }
+    .file-input-wrap input[type="file"] { font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Exam Paper Annotator</h1>
+    <p style="margin: 0 0 12px 0; color: #555; font-size: 0.95em;">Select a folder containing PDFs and annotation JSON (<code>*_qa_matching.json</code>), or pick files below.</p>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="btnFolder">Select folder</button>
+      <span style="color:#666;">or</span>
+      <div class="file-input-wrap">
+        <label class="btn btn-secondary" style="cursor:pointer;display:inline-block;">Choose PDF <input type="file" id="inputPdf" accept=".pdf" hidden></label>
+        <label class="btn btn-secondary" style="cursor:pointer;display:inline-block;margin-left:6px;">Choose JSON <input type="file" id="inputJson" accept=".json,.txt" hidden></label>
+      </div>
+      <span id="folderName" style="color:#666;font-size:0.9em;"></span>
+    </div>
+    <div class="toolbar" style="margin-top:12px;" id="selectorsWrap" hidden>
+      <label>PDF: <select id="selectPdf"></select></label>
+      <label>Annotation JSON: <select id="selectJson"></select></label>
+      <button type="button" class="btn btn-primary" id="btnLoad">Load & show</button>
+    </div>
+    <div id="errorBar" class="error" hidden></div>
+  </div>
+
+  <div id="legendWrap" class="legend" hidden>
+    <h3>Bounding box legend</h3>
+    <div class="legend-items">
+      <div class="legend-item"><div class="legend-box q"></div><span>Questions</span></div>
+      <div class="legend-item"><div class="legend-box blue"></div><span>Answers (Blue)</span></div>
+      <div class="legend-item"><div class="legend-box red"></div><span>Answers (Red)</span></div>
+      <div class="legend-item"><div class="legend-box black"></div><span>Answers (Black)</span></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="viewer">
+      <h2>Page</h2>
+      <div id="sliderWrap" hidden>
+        <div class="slider-controls">
+          <button type="button" class="btn btn-secondary" id="btnPrev">← Previous</button>
+          <span class="page-indicator" id="pageIndicator">Page 1 of 1</span>
+          <button type="button" class="btn btn-secondary" id="btnNext">Next →</button>
+        </div>
+        <div class="page-canvas-wrapper">
+          <canvas id="pageCanvas"></canvas>
+          <div class="overlays" id="overlays"></div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;" id="pageDots"></div>
+      </div>
+      <div id="viewerEmpty" class="empty">Select a folder or choose a PDF + JSON to view annotations.</div>
+    </div>
+    <div class="sidebar">
+      <h3>Questions & answers (from JSON)</h3>
+      <div id="qaList" class="qa-list">
+        <div class="empty">Load a PDF and annotation JSON to see Q&A list.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+      const btnFolder = document.getElementById('btnFolder');
+      const inputPdf = document.getElementById('inputPdf');
+      const inputJson = document.getElementById('inputJson');
+      const selectorsWrap = document.getElementById('selectorsWrap');
+      const selectPdf = document.getElementById('selectPdf');
+      const selectJson = document.getElementById('selectJson');
+      const btnLoad = document.getElementById('btnLoad');
+      const errorBar = document.getElementById('errorBar');
+      const folderName = document.getElementById('folderName');
+      const legendWrap = document.getElementById('legendWrap');
+      const sliderWrap = document.getElementById('sliderWrap');
+      const viewerEmpty = document.getElementById('viewerEmpty');
+      const pageCanvas = document.getElementById('pageCanvas');
+      const overlays = document.getElementById('overlays');
+      const pageIndicator = document.getElementById('pageIndicator');
+      const pageDots = document.getElementById('pageDots');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const qaList = document.getElementById('qaList');
+
+      let pdfFiles = [];
+      let jsonFiles = [];
+      let pdfDoc = null;
+      let annotationData = null;
+      let currentPageIndex = 0;
+      let pageCount = 0;
+      let canvasWidth = 0;
+      let canvasHeight = 0;
+      let renderedNaturalWidth = 0;
+      let renderedNaturalHeight = 0;
+
+      function showError(msg) {
+        errorBar.textContent = msg || '';
+        errorBar.hidden = !msg;
+      }
+
+      function getPages() {
+        if (!annotationData) return null;
+        if (annotationData.qa_matching && annotationData.qa_matching.pages) return annotationData.qa_matching.pages;
+        if (annotationData.pages) return annotationData.pages;
+        return null;
+      }
+
+      function getPageData(pageNum) {
+        const pages = getPages();
+        if (!pages) return null;
+        const same = pages.filter(p => p.page_number === pageNum);
+        if (!same.length) return null;
+        const merged = { page_number: pageNum, questions: [], answers: [] };
+        same.forEach(p => {
+          if (p.questions && p.questions.length) merged.questions.push(...p.questions);
+          if (p.answers && p.answers.length) merged.answers.push(...p.answers);
+        });
+        return merged;
+      }
+
+      function getOverlayStyle(boundaries, refWidth, refHeight, displayWidth, displayHeight) {
+        if (!boundaries || typeof boundaries.x !== 'number' || typeof boundaries.y !== 'number' ||
+            typeof boundaries.width !== 'number' || typeof boundaries.height !== 'number') return null;
+        const isNorm = boundaries.x <= 1 && boundaries.y <= 1 && boundaries.width <= 1 && boundaries.height <= 1;
+        let x, y, w, h;
+        if (isNorm) {
+          x = boundaries.x * displayWidth;
+          y = boundaries.y * displayHeight;
+          w = boundaries.width * displayWidth;
+          h = boundaries.height * displayHeight;
+        } else {
+          const scaleX = displayWidth / refWidth;
+          const scaleY = displayHeight / refHeight;
+          x = boundaries.x * scaleX;
+          y = boundaries.y * scaleY;
+          w = boundaries.width * scaleX;
+          h = boundaries.height * scaleY;
+        }
+        return { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' };
+      }
+
+      function renderPage(pageIndex) {
+        if (!pdfDoc || pageIndex < 0 || pageIndex >= pageCount) return;
+        currentPageIndex = pageIndex;
+        const pageNumber = pageIndex + 1;
+        pdfDoc.getPage(pageIndex + 1).then(function (page) {
+          const scale = 1.5;
+          const viewport = page.getViewport({ scale });
+          const ctx = pageCanvas.getContext('2d');
+          pageCanvas.width = viewport.width;
+          pageCanvas.height = viewport.height;
+          renderedNaturalWidth = viewport.width;
+          renderedNaturalHeight = viewport.height;
+          pageCanvas.style.width = '100%';
+          pageCanvas.style.height = 'auto';
+          page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+            const rect = pageCanvas.getBoundingClientRect();
+            canvasWidth = rect.width;
+            canvasHeight = rect.height;
+            overlays.innerHTML = '';
+            overlays.style.width = rect.width + 'px';
+            overlays.style.height = rect.height + 'px';
+            const pageData = getPageData(pageNumber);
+            const refW = renderedNaturalWidth;
+            const refH = renderedNaturalHeight;
+            if (pageData) {
+              (pageData.questions || []).forEach(function (q) {
+                if (!q.boundaries) return;
+                const style = getOverlayStyle(q.boundaries, refW, refH, rect.width, rect.height);
+                if (!style) return;
+                const el = document.createElement('div');
+                el.className = 'box q';
+                el.style.left = style.left; el.style.top = style.top; el.style.width = style.width; el.style.height = style.height;
+                el.title = (q.question_text || '').slice(0, 200);
+                overlays.appendChild(el);
+              });
+              (pageData.answers || []).forEach(function (a) {
+                if (!a.boundaries) return;
+                const style = getOverlayStyle(a.boundaries, refW, refH, rect.width, rect.height);
+                if (!style) return;
+                const pen = (a.pen_color || 'blue').toLowerCase();
+                const el = document.createElement('div');
+                el.className = 'box ' + (pen === 'red' ? 'red' : pen === 'black' ? 'black' : 'blue');
+                el.style.left = style.left; el.style.top = style.top; el.style.width = style.width; el.style.height = style.height;
+                el.title = (a.answer_text || '').slice(0, 200);
+                overlays.appendChild(el);
+              });
+            }
+          });
+        });
+        pageIndicator.textContent = 'Page ' + (pageIndex + 1) + ' of ' + pageCount;
+        btnPrev.disabled = pageIndex === 0;
+        btnNext.disabled = pageIndex === pageCount - 1;
+        document.querySelectorAll('#pageDots button').forEach(function (btn, i) {
+          btn.classList.toggle('active', i === pageIndex);
+        });
+      }
+
+      function buildQAList() {
+        qaList.innerHTML = '';
+        const pages = getPages();
+        if (!pages) {
+          qaList.innerHTML = '<div class="empty">No Q&A data.</div>';
+          return;
+        }
+        const byQ = new Map();
+        pages.forEach(function (p) {
+          (p.questions || []).forEach(function (q) {
+            if (!byQ.has(q.question_number)) byQ.set(q.question_number, { question: q, answers: [] });
+            byQ.get(q.question_number).question = q;
+          });
+          (p.answers || []).forEach(function (a) {
+            if (!byQ.has(a.question_number)) byQ.set(a.question_number, { question: {}, answers: [] });
+            byQ.get(a.question_number).answers.push(a);
+          });
+        });
+        const sorted = Array.from(byQ.entries()).sort(function (a, b) {
+          const na = Number(a[0]); const nb = Number(b[0]);
+          if (!isNaN(na) && !isNaN(nb)) return na - nb;
+          return String(a[0]).localeCompare(String(b[0]));
+        });
+        sorted.forEach(function (entry) {
+          const num = entry[0];
+          const obj = entry[1];
+          const div = document.createElement('div');
+          div.className = 'qa-item';
+          div.innerHTML = '<div class="num">Question ' + num + '</div>' +
+            '<div class="text">' + (obj.question.question_text || '—').slice(0, 300) + (obj.question.question_text && obj.question.question_text.length > 300 ? '…' : '') + '</div>' +
+            (obj.answers.length ? '<div class="text" style="margin-top:6px;"><strong>Answers:</strong> ' + obj.answers.map(function (a) {
+              return (a.answer_text || '').slice(0, 120) + (a.answer_text && a.answer_text.length > 120 ? '…' : '');
+            }).join(' | ') + '</div>' : '');
+          qaList.appendChild(div);
+        });
+        if (!sorted.length) qaList.innerHTML = '<div class="empty">No questions/answers in this JSON.</div>';
+      }
+
+      function loadPdfAndJson(pdfFile, jsonFile) {
+        showError('');
+        if (!pdfFile || !jsonFile) {
+          showError('Please select both a PDF and an annotation JSON.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            annotationData = JSON.parse(reader.result);
+          } catch (e) {
+            showError('Invalid JSON: ' + e.message);
+            return;
+          }
+          buildQAList();
+          const url = URL.createObjectURL(pdfFile);
+          pdfjsLib.getDocument(url).promise.then(function (doc) {
+            pdfDoc = doc;
+            pageCount = doc.numPages;
+            currentPageIndex = 0;
+            sliderWrap.hidden = false;
+            viewerEmpty.hidden = true;
+            legendWrap.hidden = false;
+            pageDots.innerHTML = '';
+            for (let i = 0; i < pageCount; i++) {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'btn btn-secondary page-dot';
+              b.style.width = '12px'; b.style.height = '12px'; b.style.padding = '0'; b.style.borderRadius = '50%';
+              b.addEventListener('click', function () { renderPage(i); });
+              pageDots.appendChild(b);
+            }
+            renderPage(0);
+            URL.revokeObjectURL(url);
+          }).catch(function (err) {
+            showError('Failed to load PDF: ' + (err.message || err));
+          });
+        };
+        reader.readAsText(jsonFile);
+      }
+
+      function populateSelects() {
+        selectPdf.innerHTML = '<option value="">-- Select PDF --</option>';
+        selectJson.innerHTML = '<option value="">-- Select JSON --</option>';
+        pdfFiles.forEach(function (f, i) {
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = f.name;
+          selectPdf.appendChild(opt);
+        });
+        jsonFiles.forEach(function (f, i) {
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = f.name;
+          selectJson.appendChild(opt);
+        });
+        if (pdfFiles.length) selectorsWrap.hidden = false;
+      }
+
+      btnFolder.addEventListener('click', async function () {
+        if (!('showDirectoryPicker' in window)) {
+          showError('Folder picker is not supported in this browser. Use the file inputs below.');
+          return;
+        }
+        try {
+          const dir = await window.showDirectoryPicker();
+          folderName.textContent = 'Folder: ' + dir.name;
+          pdfFiles = [];
+          jsonFiles = [];
+          for await (const entry of dir.values()) {
+            if (entry.kind !== 'file') continue;
+            const name = entry.name.toLowerCase();
+            if (name.endsWith('.pdf')) pdfFiles.push(await entry.getFile());
+            else if ((name.includes('qa_matching') && name.endsWith('.json')) ||
+                     (name.includes('json') && (name.endsWith('.json') || name.endsWith('.txt')))) jsonFiles.push(await entry.getFile());
+          }
+          pdfFiles.sort((a, b) => a.name.localeCompare(b.name));
+          jsonFiles.sort((a, b) => a.name.localeCompare(b.name));
+          populateSelects();
+          showError('');
+        } catch (e) {
+          if (e.name !== 'AbortError') showError('Folder error: ' + (e.message || e));
+        }
+      });
+
+      inputPdf.addEventListener('change', function () {
+        const f = inputPdf.files[0];
+        if (!f) return;
+        pdfFiles = [f];
+        if (!jsonFiles.length && inputJson.files[0]) jsonFiles = [inputJson.files[0]];
+        populateSelects();
+        if (pdfFiles.length && jsonFiles.length) {
+          selectPdf.selectedIndex = 0;
+          selectJson.selectedIndex = 0;
+          loadPdfAndJson(pdfFiles[0], jsonFiles[0]);
+        }
+      });
+      inputJson.addEventListener('change', function () {
+        const f = inputJson.files[0];
+        if (!f) return;
+        jsonFiles = [f];
+        if (!pdfFiles.length && inputPdf.files[0]) pdfFiles = [inputPdf.files[0]];
+        populateSelects();
+        if (pdfFiles.length && jsonFiles.length) {
+          selectPdf.selectedIndex = 0;
+          selectJson.selectedIndex = 0;
+          loadPdfAndJson(pdfFiles[0], jsonFiles[0]);
+        }
+      });
+
+      btnLoad.addEventListener('click', function () {
+        const pi = parseInt(selectPdf.value, 10);
+        const ji = parseInt(selectJson.value, 10);
+        if (isNaN(pi) || isNaN(ji) || !pdfFiles[pi] || !jsonFiles[ji]) {
+          showError('Select a PDF and a JSON file.');
+          return;
+        }
+        loadPdfAndJson(pdfFiles[pi], jsonFiles[ji]);
+      });
+
+      btnPrev.addEventListener('click', function () { if (currentPageIndex > 0) renderPage(currentPageIndex - 1); });
+      btnNext.addEventListener('click', function () { if (currentPageIndex < pageCount - 1) renderPage(currentPageIndex + 1); });
+
+      window.addEventListener('resize', function () {
+        if (pdfDoc && pageCanvas.getBoundingClientRect) {
+          const rect = pageCanvas.getBoundingClientRect();
+          if (rect.width && overlays.children.length) {
+            canvasWidth = rect.width;
+            canvasHeight = rect.height;
+            renderPage(currentPageIndex);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

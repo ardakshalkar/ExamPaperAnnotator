@@ -1,0 +1,593 @@
+{
+  "chunk_info": {
+    "start_page": 1,
+    "end_page": 6,
+    "total_pages": 6
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "all_visible_text": "Черновик.\nЗадание 2.\nДано:\nM(x) = 3 y.e.\nD(x) = 29 y.e.²\nD(x|A) = 8 y.e.\np - ?\nM(x|A) - ?\nРешение\nM(x) = p · M(x|A)\nD(x) = D(x|A) · p + p q · M(x|A)²\nD(x) = D(x|A) · p + p(1-p) M(x|A)²\nПодставим значения:\n3 = p · M(x|A)\n29 = 8p + (p²-p) M(x|A)²\nСоставим систему:\nM(x|A) = 3/p\n29 = 8p + 9(p²-p)/p²\n0015962\n29 = 8p + 9 - 9/p\n29p = 8p² + 9p - 9\n8p² + 38p - 9 = 0\nВероятность 0,05.\nD(x|A) = p D(1) + pq (M(x|A))²\nM(x|A) =\n1 договор\nμ=0,05\n1 случай произойдет < 80%\nM(x|A) = 0,05\nM(x) = p · 0,05\nn договоров\n0,05 · n = 0,8\nn = 0,8 / 0,05\n1 | 2 | 3 | 4 | 5\n3 | 10 | 30 | 25 | 10 | 78",
+      "content_analysis": {
+        "handwritten_content": [
+          {
+            "text": "Черновик.\nЗадание 2.\nДано:\nM(x) = 3 y.e.\nD(x) = 29 y.e.²\nD(x|A) = 8 y.e.\np - ?\nM(x|A) - ?",
+            "pen_color": "blue",
+            "description": "Problem statement for Task 2 written as a draft."
+          },
+          {
+            "text": "Решение\nM(x) = p · M(x|A)\nD(x) = D(x|A) · p + p q · M(x|A)²\nD(x) = D(x|A) · p + p(1-p) M(x|A)²\nПодставим значения:\n3 = p · M(x|A)\n29 = 8p + (p²-p) M(x|A)²\nСоставим систему:\nM(x|A) = 3/p\n29 = 8p + 9(p²-p)/p²\n29 = 8p + 9 - 9/p\n29p = 8p² + 9p - 9\n8p² + 38p - 9 = 0",
+            "pen_color": "blue",
+            "description": "Derivation of equations for Task 2."
+          },
+          {
+            "text": "Вероятность 0,05.\n1 договор\nμ=0,05\n1 случай произойдет < 80%\nn договоров\n0,05 · n = 0,8\nn = 0,8 / 0,05",
+            "pen_color": "blue",
+            "description": "Calculations related to probability and number of contracts."
+          },
+          {
+            "text": "1 | 2 | 3 | 4 | 5\n3 | 10 | 30 | 25 | 10 | 78",
+            "pen_color": "blue",
+            "description": "Table with numbers at the bottom."
+          },
+          {
+            "text": "0015962",
+            "pen_color": "black",
+            "description": "Stamped or written number in the middle."
+          }
+        ],
+        "printed_content": []
+      },
+      "summary": "Draft page containing calculations for Task 2 involving expected value and variance, and some calculations for Task 1 involving probabilities and number of contracts.",
+      "text_blocks": [
+        {
+          "block_id": 1,
+          "text": "Черновик.",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.35,
+            "y": 0.01,
+            "width": 0.2,
+            "height": 0.05
+          },
+          "position": "top-left",
+          "confidence": 0.95
+        },
+        {
+          "block_id": 2,
+          "text": "Задание 2.\nДано:\nM(x) = 3 y.e.\nD(x) = 29 y.e.²\nD(x|A) = 8 y.e.\np - ?\nM(x|A) - ?",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.15,
+            "y": 0.06,
+            "width": 0.25,
+            "height": 0.2
+          },
+          "position": "top-left",
+          "confidence": 0.95
+        },
+        {
+          "block_id": 3,
+          "text": "Решение\nM(x) = p · M(x|A)\nD(x) = D(x|A) · p + p q · M(x|A)²\n...\n8p² + 38p - 9 = 0",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.45,
+            "y": 0.1,
+            "width": 0.5,
+            "height": 0.4
+          },
+          "position": "top-right",
+          "confidence": 0.9
+        },
+        {
+          "block_id": 4,
+          "text": "0015962",
+          "content_type": "handwritten",
+          "pen_color": "black",
+          "bounding_box": {
+            "x": 0.23,
+            "y": 0.38,
+            "width": 0.15,
+            "height": 0.03
+          },
+          "position": "middle-left",
+          "confidence": 0.95
+        },
+        {
+          "block_id": 5,
+          "text": "Вероятность 0,05.\n...\nμ=0,05\n1 случай произойдет < 80%",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.45,
+            "width": 0.4,
+            "height": 0.25
+          },
+          "position": "middle-left",
+          "confidence": 0.85
+        },
+        {
+          "block_id": 6,
+          "text": "n договоров\n0,05 · n = 0,8\nn = 0,8 / 0,05",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.45,
+            "y": 0.75,
+            "width": 0.25,
+            "height": 0.15
+          },
+          "position": "bottom-left",
+          "confidence": 0.9
+        },
+        {
+          "block_id": 7,
+          "text": "1 | 2 | 3 | 4 | 5\n3 | 10 | 30 | 25 | 10 | 78",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.85,
+            "width": 0.5,
+            "height": 0.1
+          },
+          "position": "bottom-left",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "all_visible_text": "Задание 2.\nДано:\nM(x) = 3 y.e.\nD(x) = 29 y.e.²\nD(x|A) = 8 y.e.²\np - ?\nM(x|A) - ?\nРешение\nM(x) = p · M(x|A)\nD(x) = p · D(x|A) + p q (M(x|A))²\nПодставим значения:\n3 = p · M(x|A)\n29 = p · 8 + p(1-p) (M(x|A))²\nСоставим и решим систему\n3 = p M(x|A)\n29 = 8p + (p-p²)(M(x|A))²\nM(x|A) = 3/p\n29 = 8p + (p-p²)(3/p)²\n29 = 8p + 9/p - 9   |·p\n29p = 8p² + 9 - 9p\n8p² - 38p + 9 = 0\nD = 38² - 4·8·9 = 1444 - 288 = 1156 = 34²\np1,2 = [ (38+34)/16 = 4,5 (p>0)\n         (38-34)/16 = 4/16 = 1/4 ]\np = 1/4\nОтвет: Вероятность наступления случая p = 1/4,\nСредний размер страхового возмещения M(x|A) = 12 y.e.\nЗадание 3.\nДано:\np = 0,1.\nxi | 100 | 200 | 300 | 400\npi | 0,3 | 0,4 | 0,2 | 0,1\nНайти характеристики ущерба\nРешение\nДоговор | y1 | y2 | y3 | y4\n1. Полная защита | 100 | 200 | 300 | 400\n2. Пропорциональная 70% | 70 | 140 | 210 | 280\n3. Первый риск 80% | 100 | 200 | 300 | 320 | 320\n4. Безусловная фр. 30% | 0 | 80 | 180 | 280 | 120\n5. Условная фр. 30% | 0 | 200 | 300 | 400 | 120",
+      "content_analysis": {
+        "handwritten_content": [
+          {
+            "text": "Задание 2.\nДано:\nM(x) = 3 y.e.\nD(x) = 29 y.e.²\nD(x|A) = 8 y.e.²\np - ?\nM(x|A) - ?",
+            "pen_color": "blue",
+            "description": "Problem statement for Task 2."
+          },
+          {
+            "text": "Решение\nM(x) = p · M(x|A)\n...\np = 1/4\nОтвет: Вероятность наступления случая p = 1/4,\nСредний размер страхового возмещения M(x|A) = 12 y.e.",
+            "pen_color": "blue",
+            "description": "Detailed solution for Task 2 involving quadratic equation."
+          },
+          {
+            "text": "Задание 3.\nДано:\np = 0,1.\nxi | 100 | 200 | 300 | 400\npi | 0,3 | 0,4 | 0,2 | 0,1\nНайти характеристики ущерба",
+            "pen_color": "blue",
+            "description": "Problem statement for Task 3 with table."
+          },
+          {
+            "text": "Решение\nДоговор | y1 | y2 | y3 | y4\n1. Полная защита | 100 | 200 | 300 | 400\n2. Пропорциональная 70% | 70 | 140 | 210 | 280\n3. Первый риск 80% | 100 | 200 | 300 | 320 | 320\n4. Безусловная фр. 30% | 0 | 80 | 180 | 280 | 120\n5. Условная фр. 30% | 0 | 200 | 300 | 400 | 120",
+            "pen_color": "blue",
+            "description": "Table calculating payoffs for different contract types."
+          }
+        ],
+        "printed_content": []
+      },
+      "summary": "Handwritten page with the complete solution to Task 2 and the setup and initial calculations (table of payoffs) for Task 3.",
+      "text_blocks": [
+        {
+          "block_id": 1,
+          "text": "Задание 2.\nДано: M(x) = 3 y.e. ... M(x|A) - ?",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.02,
+            "width": 0.3,
+            "height": 0.2
+          },
+          "position": "top-left",
+          "confidence": 0.95
+        },
+        {
+          "block_id": 2,
+          "text": "Решение\n...\nОтвет: Вероятность наступления случая p = 1/4,\nСредний размер страхового возмещения M(x|A) = 12 y.e.",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.4,
+            "y": 0.05,
+            "width": 0.55,
+            "height": 0.5
+          },
+          "position": "top-right",
+          "confidence": 0.95
+        },
+        {
+          "block_id": 3,
+          "text": "Задание 3.\nДано: ... Найти характеристики ущерба",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.56,
+            "width": 0.3,
+            "height": 0.17
+          },
+          "position": "middle-left",
+          "confidence": 0.95
+        },
+        {
+          "block_id": 4,
+          "text": "Решение\nДоговор | y1 | y2 | y3 | y4\n...",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.05,
+            "y": 0.75,
+            "width": 0.6,
+            "height": 0.2
+          },
+          "position": "bottom-left",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "all_visible_text": "Договор | M(x) | D(x) | sigma(x)=sqrt(D(x))\nПолная | 210 | 8900 | 94,339\nПропорцион. | 147 | 4369 | 66,098\nПервый риск | 202 | 6436 | 80,225\nБезусловная | 96 | 7664 | 87,54\nУсловная | 180 | 17600 | 132,64\n\n1) M(x) = sum x_i p_i = 100·0,3 + 200·0,4 + 300·0,2 + 400·0,1 = 210\nM(x) = 70·0,3 + 140·0,4 + 210·0,2 + 280·0,1 = 21 + 56 + 42 + 28 = 147\nM(x) = 100·0,3 + 200·0,4 + 300·0,2 + 320·0,1 = 30 + 80 + 60 + 32 = 202\nM(x) = 0·0,3 + 80·0,4 + 180·0,2 + 280·0,1 = 32 + 36 + 28 = 96\nM(x) = 0·0,3 + 200·0,4 + 300·0,2 + 400·0,1 = 80 + 60 + 40 = 180\n\n2) D(x) = sum x_i² p_i - M(x)² = 100²·0,3 + 200²·0,4 + 300²·0,2 + 400²·0,1 - 210² =\n= 3000 + 16000 + 18000 + 16000 - 44100 = 8900\nD(x) = 70²·0,3 + 140²·0,4 + 210²·0,2 + 280²·0,1 - 147² =\n= 1470 + 7840 + 8828 + 7840 - 21609 = 4369\nD(x) = 100²·0,3 + 200²·0,4 + 300²·0,2 + 320²·0,1 - 202² =\n= 3000 + 16000 + 18000 + 10240 - 40804 = 6436\nD(x) = 0²·0,3 + 80²·0,4 + 180²·0,2 + 280²·0,1 - 96² =\n= 2560 + 6480 + 7840 - 9216 = 7664\nD(x) = 0²·0,3 + 200²·0,4 + 300²·0,2 + 400²·0,1 - 180² =\n= 16000 + 18000 + 16000 - 32400 = 17600\n\n3) sigma(x) = sqrt(D(x))\nСамые большие выплаты у договора полной защиты,\nзатем первого риска и условной франшизы.\nБольше всех дисперсия у условной франшизы,\nзначит большой риск наблюдается там",
+      "content_analysis": {
+        "handwritten_content": [
+          {
+            "text": "Договор | M(x) | D(x) | sigma(x)=sqrt(D(x))\nПолная | 210 | 8900 | 94,339\nПропорцион. | 147 | 4369 | 66,098\nПервый риск | 202 | 6436 | 80,225\nБезусловная | 96 | 7664 | 87,54\nУсловная | 180 | 17600 | 132,64",
+            "pen_color": "blue",
+            "description": "Table summarizing results for Task 3."
+          },
+          {
+            "text": "1) M(x) = ...\n2) D(x) = ...\n3) sigma(x) = sqrt(D(x))",
+            "pen_color": "blue",
+            "description": "Detailed calculations for M(x) and D(x) for each case."
+          },
+          {
+            "text": "Самые большие выплаты у договора полной защиты,\nзатем первого риска и условной франшизы.\nБольше всех дисперсия у условной франшизы,\nзначит большой риск наблюдается там",
+            "pen_color": "blue",
+            "description": "Conclusion paragraph comparing the contracts."
+          }
+        ],
+        "printed_content": []
+      },
+      "summary": "Continuation of Task 3 with a summary table of results, detailed calculations for expected values and variances, and a concluding analysis.",
+      "text_blocks": [
+        {
+          "block_id": 1,
+          "text": "Договор | M(x) | D(x) | sigma(x)\n...",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.05,
+            "y": 0.03,
+            "width": 0.7,
+            "height": 0.18
+          },
+          "position": "top-left",
+          "confidence": 0.95
+        },
+        {
+          "block_id": 2,
+          "text": "1) M(x) = ...\n2) D(x) = ...",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.05,
+            "y": 0.22,
+            "width": 0.85,
+            "height": 0.55
+          },
+          "position": "center",
+          "confidence": 0.9
+        },
+        {
+          "block_id": 3,
+          "text": "Самые большие выплаты ... значит большой риск наблюдается там",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.8,
+            "width": 0.8,
+            "height": 0.15
+          },
+          "position": "bottom-left",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "all_visible_text": "Задание 4\nДано:\nn=2000\np=0,05\nm_max - ?\nа) epsilon = 0,1.\nб) epsilon = 0,02\nв) theta = 12%.\nРешение\nа) epsilon = 0,1.\nm_max = np + t_epsilon · sqrt(npq)\nm_max = 2000·0,05 + 1,28 sqrt(2000·0,05·0,95) =\n= 100 + 1,28 · 9,747 = 112,47589\nm_max ≈ 113 (договоров)\ntheta = CPH / CPП\nCPП = M(x)·S = np·S = 100 S\nCPH = t·sigma·S = 1,28 · 9,747 S = 12,476 S\ntheta = 12,476 S / 100 S = 0,12476 = 12,47 %\nб) epsilon = 0,02\nm_max = 100 + 2,05 · 9,747 = 119,98\nm_max ≈ 120 (договоров)\ntheta = (2,05 · 9,747 S) / 100 S = 0,1998 = 19,98 % (слишком много)\nв) t = 0,12 · 100 / 9,747 = 12 / 9,747 = 1,231.\nt = 1,231.\nF(1,231) = 0,8908\n1-epsilon = 0,8908\nepsilon = 0,1092\nОтвет: a) m_max = 113 ; theta = 12,47%\nб) m_max = 120 ; theta = 19,98%\nв) epsilon = 10,92% . <- конкурентно способная",
+      "content_analysis": {
+        "handwritten_content": [
+          {
+            "text": "Задание 4\nДано:\nn=2000\np=0,05\n...",
+            "pen_color": "blue",
+            "description": "Problem statement for Task 4."
+          },
+          {
+            "text": "Решение\nа) epsilon = 0,1.\n...\nб) epsilon = 0,02\n...\nв) t = ...",
+            "pen_color": "blue",
+            "description": "Step-by-step solution for parts a, b, and c of Task 4."
+          },
+          {
+            "text": "Ответ: a) m_max = 113 ; theta = 12,47%\nб) m_max = 120 ; theta = 19,98%\nв) epsilon = 10,92% . <- конкурентно способная",
+            "pen_color": "blue",
+            "description": "Summary of answers."
+          }
+        ],
+        "printed_content": []
+      },
+      "summary": "Complete solution for Task 4, calculating max claims and risk loading for different confidence levels.",
+      "text_blocks": [
+        {
+          "block_id": 1,
+          "text": "Задание 4\nДано: ...",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.1,
+            "width": 0.3,
+            "height": 0.2
+          },
+          "position": "top-left",
+          "confidence": 0.95
+        },
+        {
+          "block_id": 2,
+          "text": "Решение\nа) epsilon = 0,1. ...",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.4,
+            "y": 0.15,
+            "width": 0.5,
+            "height": 0.3
+          },
+          "position": "top-right",
+          "confidence": 0.9
+        },
+        {
+          "block_id": 3,
+          "text": "б) epsilon = 0,02 ...",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.4,
+            "y": 0.45,
+            "width": 0.55,
+            "height": 0.15
+          },
+          "position": "center",
+          "confidence": 0.9
+        },
+        {
+          "block_id": 4,
+          "text": "в) t = ... epsilon = 0,1092",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.05,
+            "y": 0.45,
+            "width": 0.35,
+            "height": 0.3
+          },
+          "position": "middle-left",
+          "confidence": 0.9
+        },
+        {
+          "block_id": 5,
+          "text": "Ответ: ...",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.05,
+            "y": 0.8,
+            "width": 0.6,
+            "height": 0.15
+          },
+          "position": "bottom-left",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "all_visible_text": "Задание 1.\nДано:\np1=0,05 при n=1\nn - ?\np <= 0,8\nРешение:\nM1(x) = n·p1 = 1·0,05 = 0,05 - Вероятность 1 случая в 1 договоре\nПри одном договоре вероятность p=0,05\nЧтобы вероятность в портфеле иметь больше 1 случая p=80%\nНеобходимо иметь меньше 16 договоров.\nМеньше 16.\n0,8 >= n M(x)\n0,8 >= n · 0,05\n16 >= n\nЗадание 5\nf(x) = x/a² e^(-x/a) при x>=0, a>0 и f(x)=0 при x<0\na) integral f(x) = 1.\nintegral x/a² e^(-x/a) dx = 1.\nб) s(x) = 1 - F(x) = 1 - x/a² e^(-x/a) Условия:\n1) lim s(x) = 0\nx->inf\n2) Непрерывность\n3) s(x)' < 0 ; Монотонность функции\nПроизводная меньше 0\n3) x=0; s(x)=1.\nв) mu(x) = ...\nг) e_x = - integral S(x) dx",
+      "content_analysis": {
+        "handwritten_content": [
+          {
+            "text": "Задание 1.\nДано:\np1=0,05 при n=1\n...\n16 >= n",
+            "pen_color": "blue",
+            "description": "Solution for Task 1 regarding portfolio size."
+          },
+          {
+            "text": "Задание 5\nf(x) = x/a² e^(-x/a) ...\nа) integral f(x) = 1.\n...\nг) e_x = - integral S(x) dx",
+            "pen_color": "blue",
+            "description": "Start of solution for Task 5 involving PDF properties and life table functions."
+          }
+        ],
+        "printed_content": []
+      },
+      "summary": "Solution to Task 1 and the beginning of the solution to Task 5 (calculus with PDF).",
+      "text_blocks": [
+        {
+          "block_id": 1,
+          "text": "Задание 1.\nДано: ... 16 >= n",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.05,
+            "y": 0.02,
+            "width": 0.9,
+            "height": 0.25
+          },
+          "position": "top-left",
+          "confidence": 0.9
+        },
+        {
+          "block_id": 2,
+          "text": "Задание 5\n...",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.3,
+            "y": 0.28,
+            "width": 0.4,
+            "height": 0.1
+          },
+          "position": "center",
+          "confidence": 0.95
+        },
+        {
+          "block_id": 3,
+          "text": "а) ... б) ... в) ... г) ...",
+          "content_type": "handwritten",
+          "pen_color": "blue",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.4,
+            "width": 0.8,
+            "height": 0.5
+          },
+          "position": "bottom-left",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "page_number": 6,
+      "all_visible_text": "УНИВЕРСИТЕТ НАРХОЗ\nШкола цифровых технологий\n(весенний семестр 2024-2025)\nДисциплина «Актуарная математика»\n1. Вероятность наступления страхового случая в одном договоре с фиксированным ущербом (страхование автомобиля от угона) равна 0,05. Определите, каким должен быть объем портфеля, чтобы вероятность возникновения в нем хотя бы одного страхового случая не превышала 0,8.\n2. Математическое ожидание и дисперсия ущерба в одном договоре страхования и во всем страховом портфеле равны соответственно 3 у.е. и 29 (у.е.)², дисперсия ущерба среди договоров, в которых наступил страховой случай – 8 (у.е.)². Определите вероятность наступления случая и средний размер страхового возмещения по убыточным договорам.\n3. Вероятность страхового случая p=0,1. Условное распределение ущерба при наступлении страхового случая имеет вид:\nxi | 100 | 200 | 300 | 400\npi | 0,3 | 0,4 | 0,2 | 0,1\nНайдите характеристики ущерба страховщика (математическое ожидание и дисперсию выплат) для каждого из предложенных страховщиком возможных видов договоров страхования:\nа) полная защита;\nб) пропорциональная защита с ответственностью страховщика 70% от ущерба;\nв) страхование по правилу первого риска со страховой суммой 80% от цены объекта;\nг) безусловная франшиза 30% от цены объекта;\nд) условная франшиза 30% от цены объекта.\n4. Пусть количество однородных договоров с фиксированным ущербом равно n=2000, p=0,05 – вероятность наступления страхового случая. Компанию интересует вероятность того, что фактическое количество случаев не превысит некоторого заданного значения m_max. Если срок действия договоров один год, то\nа) какова должна быть эта граница, чтобы она превышалась не чаще, чем 1 раз в 10 лет? (вероятность не разорения ε=0,1). Какова при этом должна быть относительная рисковая надбавка? (t0,9=1,28)\nб) какова должна быть эта граница, если мы хотим обеспечить вероятность не разорения не выше 0,02 (не чаще, 1 раз в 50 лет)? Какова при этом должна быть относительная рисковая надбавка? (t0,98=2,05)\nв) предположим, что в этой подотрасли страхования надбавка в среднем составляет 12% от рисковой премии. Оцените конкурентоспособность компании – найдите надежность, которую может обеспечить надбавка в 12%. (F(1,231)=0,8908))\n5. Для функции вида f(x)= x/a² e^(-x/a) при x>=0, a>0; и f(x)=0 при x<0.\nа) докажите, что она может являться кривой смертей;\nб) найдите функцию дожития s(x) (и проверьте ее свойства);\nв) найдите интенсивность смертности μ(x);\nг) найдите среднюю продолжительность жизни новорожденного;\nДлительность экзамена: _120_ минут.\nПомимо ручки и бумаги, студентам разрешается пользоваться калькулятором.\nСоставлено: кандидатом технических наук Абдиев Б.А.",
+      "content_analysis": {
+        "handwritten_content": [],
+        "printed_content": [
+          {
+            "text": "УНИВЕРСИТЕТ НАРХОЗ\n...\nДисциплина «Актуарная математика»",
+            "description": "Header information including university name, semester, and course title."
+          },
+          {
+            "text": "1. Вероятность наступления...",
+            "description": "Question 1 text."
+          },
+          {
+            "text": "2. Математическое ожидание...",
+            "description": "Question 2 text."
+          },
+          {
+            "text": "3. Вероятность страхового случая...",
+            "description": "Question 3 text and table."
+          },
+          {
+            "text": "4. Пусть количество...",
+            "description": "Question 4 text."
+          },
+          {
+            "text": "5. Для функции вида...",
+            "description": "Question 5 text."
+          },
+          {
+            "text": "Длительность экзамена: ... Составлено: ...",
+            "description": "Footer information."
+          }
+        ]
+      },
+      "summary": "Printed exam paper containing 5 questions on actuarial mathematics.",
+      "text_blocks": [
+        {
+          "block_id": 1,
+          "text": "УНИВЕРСИТЕТ НАРХОЗ\nШкола цифровых технологий\n(весенний семестр 2024-2025)\nДисциплина «Актуарная математика»",
+          "content_type": "printed",
+          "bounding_box": {
+            "x": 0.2,
+            "y": 0.05,
+            "width": 0.6,
+            "height": 0.1
+          },
+          "position": "top-right",
+          "confidence": 1
+        },
+        {
+          "block_id": 2,
+          "text": "1. Вероятность наступления страхового случая ... не превышала 0,8.",
+          "content_type": "printed",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.15,
+            "width": 0.8,
+            "height": 0.08
+          },
+          "position": "top-left",
+          "confidence": 1
+        },
+        {
+          "block_id": 3,
+          "text": "2. Математическое ожидание ... по убыточным договорам.",
+          "content_type": "printed",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.23,
+            "width": 0.8,
+            "height": 0.09
+          },
+          "position": "top-left",
+          "confidence": 1
+        },
+        {
+          "block_id": 4,
+          "text": "3. Вероятность страхового случая ... д) условная франшиза 30% от цены объекта.",
+          "content_type": "printed",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.32,
+            "width": 0.8,
+            "height": 0.2
+          },
+          "position": "center",
+          "confidence": 1
+        },
+        {
+          "block_id": 5,
+          "text": "4. Пусть количество ... (F(1,231)=0,8908))",
+          "content_type": "printed",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.53,
+            "width": 0.8,
+            "height": 0.22
+          },
+          "position": "bottom-left",
+          "confidence": 1
+        },
+        {
+          "block_id": 6,
+          "text": "5. Для функции вида ... новорожденного;",
+          "content_type": "printed",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.76,
+            "width": 0.8,
+            "height": 0.12
+          },
+          "position": "bottom-left",
+          "confidence": 1
+        },
+        {
+          "block_id": 7,
+          "text": "Длительность экзамена: _120_ минут.\nПомимо ручки и бумаги, студентам разрешается пользоваться калькулятором.\nСоставлено: кандидатом технических наук Абдиев Б.А.",
+          "content_type": "printed",
+          "bounding_box": {
+            "x": 0.1,
+            "y": 0.88,
+            "width": 0.8,
+            "height": 0.06
+          },
+          "position": "bottom-left",
+          "confidence": 1
+        }
+      ]
+    }
+  ]
+} 
